@@ -2,7 +2,7 @@
 
 The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, cohort-based program that teaches people to do excellent work alongside AI.
 
-**Live site:** https://agentzeta.github.io/AI-Acedemy/
+**Live site:** https://agentzeta.github.io/AI-Academy/
 
 | Path | What it is |
 |---|---|
