@@ -1,0 +1,605 @@
+// AI Academy by AK — data model
+// PostgreSQL 16 with pgvector. Run: npx prisma migrate dev
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions", "fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector, citext, pgcrypto]
+}
+
+// ───────────────────────── Identity & access ─────────────────────────
+
+enum Role {
+  LEARNER
+  WIZARD
+  PARTNER
+  ADMIN
+}
+
+enum CmsRole {
+  NONE
+  AUTHOR
+  EDITOR
+  PUBLISHER
+  ADMIN
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String     @unique @db.Citext
+  emailVerifiedAt DateTime?
+  passwordHash    String?
+  role            Role       @default(LEARNER)
+  cmsRole         CmsRole    @default(NONE)
+  status          UserStatus @default(ACTIVE)
+  totpSecret      String? // encrypted at rest (AES-256-GCM, see lib/crypto.ts)
+  failedLogins    Int        @default(0)
+  lockedUntil     DateTime?
+  lastLoginAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  deletedAt       DateTime?
+
+  profile       Profile?
+  sessions      Session[]
+  enrollments   Enrollment[]
+  submissions   Submission[]     @relation("SubmissionAuthor")
+  reviews       Submission[]     @relation("SubmissionReviewer")
+  conversations Conversation[]
+  llmUsage      LlmUsage[]
+  consents      Consent[]
+  artifacts     PortfolioArtifact[]
+  applications  JobApplication[]
+  partnerOf     Company?         @relation(fields: [companyId], references: [id])
+  companyId     String?          @db.Uuid
+  wizardCohorts Cohort[]         @relation("CohortWizard")
+  cmsEntries    CmsEntry[]       @relation("EntryCreator")
+  privacyRequests PrivacyRequest[]
+
+  @@index([role, status])
+}
+
+model Profile {
+  userId      String   @id @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName   String
+  lastName    String?
+  phone       String?
+  city        String?
+  locale      String   @default("en")
+  headline    String?
+  bio         String?
+  linkedinUrl String?
+  githubUrl   String?
+  publicSlug  String?  @unique // pseudonymous by default, e.g. "A-0412"
+  showName    Boolean  @default(false)
+  preferences Json     @default("{}")
+  updatedAt   DateTime @updatedAt
+}
+
+/// Refresh-token sessions. Tokens are stored hashed; a reused (already rotated) token revokes the family.
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId   String    @db.Uuid
+  tokenHash  String    @unique
+  userAgent  String?
+  ip         String?
+  expiresAt  DateTime
+  rotatedAt  DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+// ───────────────────────── Curriculum ─────────────────────────
+
+model Program {
+  id            String   @id @default(uuid()) @db.Uuid
+  slug          String   @unique
+  name          String
+  summary       String
+  durationWeeks Int
+  priceInrPaise Int // store money in paise, integer
+  gstRateBps    Int      @default(1800)
+  active        Boolean  @default(true)
+  moduleNumbers Int[] // which of the 50 modules are included
+  createdAt     DateTime @default(now())
+
+  cohorts     Cohort[]
+  enrollments Enrollment[]
+}
+
+model Part {
+  number  Int      @id
+  name    String
+  tagline String
+  weeks   Int
+  modules Module[]
+}
+
+model Module {
+  number      Int          @id
+  partNumber  Int
+  part        Part         @relation(fields: [partNumber], references: [number])
+  title       String
+  days        Int
+  objectives  String[]
+  assessment  String[]
+  isCapstone  Boolean      @default(false)
+  lessons     Lesson[]
+  assignments Assignment[]
+  progress    ModuleProgress[]
+}
+
+enum LessonKind {
+  TEXT
+  VIDEO
+  INTERACTIVE
+  QUIZ
+}
+
+model Lesson {
+  id           String     @id @default(uuid()) @db.Uuid
+  moduleNumber Int
+  module       Module     @relation(fields: [moduleNumber], references: [number])
+  position     Int
+  title        String
+  kind         LessonKind @default(TEXT)
+  cmsEntryId   String?    @db.Uuid // body is managed in the CMS
+  minutes      Int        @default(30)
+  completions  LessonCompletion[]
+
+  @@unique([moduleNumber, position])
+}
+
+// ───────────────────────── Cohorts & progress ─────────────────────────
+
+enum CohortStatus {
+  UPCOMING
+  ACTIVE
+  COMPLETED
+}
+
+model Cohort {
+  id        String       @id @default(uuid()) @db.Uuid
+  name      String
+  programId String       @db.Uuid
+  program   Program      @relation(fields: [programId], references: [id])
+  wizardId  String?      @db.Uuid
+  wizard    User?        @relation("CohortWizard", fields: [wizardId], references: [id])
+  startsOn  DateTime     @db.Date
+  endsOn    DateTime     @db.Date
+  capacity  Int          @default(30)
+  status    CohortStatus @default(UPCOMING)
+  aiBudgetUsdCents Int   @default(150000)
+  enrollments Enrollment[]
+}
+
+enum EnrollmentStatus {
+  PENDING_PAYMENT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  WITHDRAWN
+}
+
+model Enrollment {
+  id         String           @id @default(uuid()) @db.Uuid
+  userId     String           @db.Uuid
+  user       User             @relation(fields: [userId], references: [id])
+  programId  String           @db.Uuid
+  program    Program          @relation(fields: [programId], references: [id])
+  cohortId   String?          @db.Uuid
+  cohort     Cohort?          @relation(fields: [cohortId], references: [id])
+  pod        String?
+  plan       String           @default("standard") // AI quota tier: free | standard | premium
+  status     EnrollmentStatus @default(PENDING_PAYMENT)
+  createdAt  DateTime         @default(now())
+  completedAt DateTime?
+  payments   Payment[]
+  progress   ModuleProgress[]
+
+  @@unique([userId, programId, cohortId])
+}
+
+model ModuleProgress {
+  enrollmentId String     @db.Uuid
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  moduleNumber Int
+  module       Module     @relation(fields: [moduleNumber], references: [number])
+  percent      Int        @default(0)
+  minutes      Int        @default(0)
+  startedAt    DateTime?
+  completedAt  DateTime?
+
+  @@id([enrollmentId, moduleNumber])
+}
+
+model LessonCompletion {
+  userId      String   @db.Uuid
+  lessonId    String   @db.Uuid
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now())
+
+  @@id([userId, lessonId])
+}
+
+// ───────────────────────── Assessment ─────────────────────────
+
+enum AssignmentKind {
+  EXERCISE
+  ASSIGNMENT
+  CAPSTONE
+  PEER_REVIEW
+}
+
+model Assignment {
+  id           String         @id @default(uuid()) @db.Uuid
+  moduleNumber Int
+  module       Module         @relation(fields: [moduleNumber], references: [number])
+  title        String
+  brief        String
+  kind         AssignmentKind
+  rubric       Json // [{ key, label, weight, descriptors: { 1..4 } }]
+  maxScore     Int            @default(100)
+  fingerprint  String? // used by the tutor to detect graded work
+  submissions  Submission[]
+}
+
+enum SubmissionStatus {
+  DRAFT
+  SUBMITTED
+  AI_REVIEWED
+  CHANGES_REQUESTED
+  APPROVED
+  REREVIEW_REQUESTED
+}
+
+model Submission {
+  id            String           @id @default(uuid()) @db.Uuid
+  assignmentId  String           @db.Uuid
+  assignment    Assignment       @relation(fields: [assignmentId], references: [id])
+  authorId      String           @db.Uuid
+  author        User             @relation("SubmissionAuthor", fields: [authorId], references: [id])
+  body          String
+  attachments   Json             @default("[]") // [{ key, name, size, mime, scanned }]
+  status        SubmissionStatus @default(DRAFT)
+  aiDraft       Json? // { criteria: [...], overall, strengths, improvements, next_steps }
+  aiScore       Int?
+  finalScore    Int?
+  feedback      String?
+  reviewerId    String?          @db.Uuid
+  reviewer      User?            @relation("SubmissionReviewer", fields: [reviewerId], references: [id])
+  overrideDelta Int? // finalScore - aiScore, for drift monitoring
+  submittedAt   DateTime?
+  reviewedAt    DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  artifact      PortfolioArtifact?
+
+  @@index([status, submittedAt])
+  @@index([authorId])
+}
+
+// ───────────────────────── Portfolio & credentials ─────────────────────────
+
+model PortfolioArtifact {
+  id           String     @id @default(uuid()) @db.Uuid
+  userId       String     @db.Uuid
+  user         User       @relation(fields: [userId], references: [id])
+  submissionId String?    @unique @db.Uuid
+  submission   Submission? @relation(fields: [submissionId], references: [id])
+  moduleNumber Int?
+  title        String
+  summary      String
+  skills       String[]
+  visibility   String     @default("partners") // private | partners | public
+  credential   Json? // signed W3C Verifiable Credential
+  credentialHash String?  @unique
+  createdAt    DateTime   @default(now())
+}
+
+// ───────────────────────── AI ─────────────────────────
+
+model Conversation {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id])
+  kind      String // tutor | playground | interview
+  mode      String?
+  language  String    @default("en")
+  moduleNumber Int?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  @@index([userId, kind])
+}
+
+model Message {
+  id             String       @id @default(uuid()) @db.Uuid
+  conversationId String       @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // user | assistant
+  content        String // PII-redacted before storage
+  model          String?
+  createdAt      DateTime     @default(now())
+}
+
+model LlmUsage {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String?  @db.Uuid
+  user         User?    @relation(fields: [userId], references: [id])
+  cohortId     String?  @db.Uuid
+  provider     String
+  model        String
+  purpose      String // tutor | playground | grading | matching | interview
+  inputTokens  Int
+  outputTokens Int
+  costUsdMicros BigInt
+  latencyMs    Int
+  ok           Boolean
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([cohortId, createdAt])
+}
+
+/// Output preference signals. Only exported to datasets if the user has an active "research_share" consent.
+model PreferenceRating {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  promptHash String
+  prompt     String
+  compared   String[]
+  preferred  String
+  reason     String?
+  createdAt  DateTime @default(now())
+}
+
+// ───────────────────────── Careers ─────────────────────────
+
+model Company {
+  id       String  @id @default(uuid()) @db.Uuid
+  name     String
+  industry String?
+  size     String?
+  website  String?
+  verified Boolean @default(false)
+  users    User[]
+  jobs     JobPosting[]
+  briefs   ProjectBrief[]
+}
+
+enum JobKind {
+  INTERNSHIP
+  FULLTIME
+  CONTRACT
+  PROJECT
+}
+
+model JobPosting {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String   @db.Uuid
+  company     Company  @relation(fields: [companyId], references: [id])
+  title       String
+  description String
+  kind        JobKind
+  city        String?
+  remote      Boolean  @default(false)
+  payMinInr   Int?
+  payMaxInr   Int?
+  skills      String[]
+  domain      String?
+  startsOn    DateTime?
+  status      String   @default("draft") // draft | active | paused | closed
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime?
+  applications JobApplication[]
+}
+
+model JobApplication {
+  id         String   @id @default(uuid()) @db.Uuid
+  jobId      String   @db.Uuid
+  job        JobPosting @relation(fields: [jobId], references: [id])
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id])
+  matchScore Decimal  @db.Decimal(5, 2)
+  matchBreakdown Json
+  status     String   @default("intro_requested") // intro_requested | intro_accepted | interviewing | offered | hired | declined
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([jobId, userId])
+}
+
+model ProjectBrief {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  company    Company  @relation(fields: [companyId], references: [id])
+  title      String
+  problem    String
+  weeks      Int
+  status     String   @default("submitted") // submitted | scoping | assigned | in_progress | delivered | rated
+  rating     Int?
+  ndaSigned  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
+
+// ───────────────────────── Leads & payments ─────────────────────────
+
+model Lead {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String
+  email      String   @db.Citext
+  phone      String?
+  company    String?
+  program    String
+  background String
+  source     String   @default("website")
+  utm        Json     @default("{}")
+  consentAt  DateTime
+  ipHash     String?
+  status     String   @default("new") // new | contacted | interview | admitted | rejected
+  createdAt  DateTime @default(now())
+
+  @@index([email])
+  @@index([status, createdAt])
+}
+
+model Payment {
+  id               String     @id @default(uuid()) @db.Uuid
+  enrollmentId     String     @db.Uuid
+  enrollment       Enrollment @relation(fields: [enrollmentId], references: [id])
+  razorpayOrderId  String     @unique
+  razorpayPaymentId String?   @unique
+  amountPaise      Int
+  status           String     @default("created") // created | paid | failed | refunded
+  invoiceNumber    String?    @unique
+  raw              Json?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+}
+
+/// Processed webhook IDs for idempotency
+model WebhookEvent {
+  id         String   @id
+  source     String
+  receivedAt DateTime @default(now())
+}
+
+// ───────────────────────── Privacy (DPDP) ─────────────────────────
+
+model Consent {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  user        User      @relation(fields: [userId], references: [id])
+  purpose     String // research_share | paid_annotation | indic_processing | marketing_email
+  noticeVersion String
+  grantedAt   DateTime  @default(now())
+  withdrawnAt DateTime?
+
+  @@index([userId, purpose])
+}
+
+model PrivacyRequest {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  user        User      @relation(fields: [userId], references: [id])
+  kind        String // access | correction | erasure | nomination | grievance
+  details     String?
+  status      String    @default("open") // open | in_progress | done | rejected
+  dueAt       DateTime
+  closedAt    DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+// ───────────────────────── CMS ─────────────────────────
+
+enum CmsStatus {
+  DRAFT
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+model CmsEntry {
+  id             String      @id @default(uuid()) @db.Uuid
+  type           String // page | post | program | module | lesson | faq | testimonial
+  locale         String      @default("en")
+  slug           String?
+  translationKey String      @default(uuid()) @db.Uuid // groups locales of the same content
+  status         CmsStatus   @default(DRAFT)
+  workingRevisionId   String? @unique @db.Uuid
+  publishedRevisionId String? @unique @db.Uuid
+  publishAt      DateTime?
+  publishedAt    DateTime?
+  evidenceUrl    String? // required for outcome claims (rule C-10)
+  createdById    String      @db.Uuid
+  createdBy      User        @relation("EntryCreator", fields: [createdById], references: [id])
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  version        Int         @default(1) // optimistic concurrency
+
+  revisions CmsRevision[] @relation("EntryRevisions")
+  notes     CmsNote[]
+
+  @@unique([type, locale, slug])
+  @@index([type, status])
+  @@index([status, publishAt])
+}
+
+/// Immutable snapshot of an entry's fields
+model CmsRevision {
+  id        String   @id @default(uuid()) @db.Uuid
+  entryId   String   @db.Uuid
+  entry     CmsEntry @relation("EntryRevisions", fields: [entryId], references: [id], onDelete: Cascade)
+  data      Json
+  seo       Json     @default("{}")
+  authorId  String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  @@index([entryId, createdAt])
+}
+
+model CmsNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  entryId   String   @db.Uuid
+  entry     CmsEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  authorId  String   @db.Uuid
+  action    String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model MediaAsset {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique // S3 key
+  mime      String
+  bytes     Int
+  width     Int?
+  height    Int?
+  alt       String // required, enforced in API
+  scanned   Boolean  @default(false)
+  uploadedById String @db.Uuid
+  createdAt DateTime @default(now())
+}
+
+// ───────────────────────── Audit ─────────────────────────
+
+/// Append-only. The app DB role has INSERT/SELECT only on this table (see migrations/sql/audit_grants.sql).
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  at         DateTime @default(now())
+  actorId    String?  @db.Uuid
+  actorEmail String?
+  action     String
+  entity     String
+  entityId   String?
+  ip         String?
+  requestId  String?
+  before     Json?
+  after      Json?
+
+  @@index([entity, entityId])
+  @@index([actorId, at])
+}

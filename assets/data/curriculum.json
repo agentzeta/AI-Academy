@@ -1,0 +1,2029 @@
+{
+ "parts": [
+  {
+   "n": 1,
+   "name": "Foundation",
+   "tagline": "Building the base for AI–human collaboration",
+   "weeks": 3
+  },
+  {
+   "n": 2,
+   "name": "AI Fluency",
+   "tagline": "Mastering human–AI collaboration",
+   "weeks": 4
+  },
+  {
+   "n": 3,
+   "name": "Human Excellence",
+   "tagline": "Developing irreducibly human capabilities",
+   "weeks": 3
+  },
+  {
+   "n": 4,
+   "name": "Domain Integration",
+   "tagline": "Applying AI fluency to specific fields",
+   "weeks": 4
+  },
+  {
+   "n": 5,
+   "name": "Advanced Specialization",
+   "tagline": "Developing deep expertise",
+   "weeks": 2
+  }
+ ],
+ "modules": [
+  {
+   "n": 1,
+   "part": 1,
+   "title": "Understanding AI - What It Is and Isn't",
+   "days": 3,
+   "objectives": [
+    "Explain how large language models work at a conceptual level",
+    "Identify AI capabilities and limitations",
+    "Recognize when AI is likely to fail",
+    "Understand the difference between intelligence and understanding"
+   ],
+   "schedule": [
+    "Day 1: How AI Actually Works",
+    "Day 2: Capabilities Landscape",
+    "Day 3: Practical Assessment"
+   ],
+   "sessions": [
+    "The Architecture of Intelligence",
+    "What AI \"Knows\"",
+    "What AI Does Well",
+    "What AI Struggles With",
+    "Testing AI Limits"
+   ],
+   "exercises": [
+    "Find 10 things AI confidently gets wrong",
+    "Design tasks AI cannot do"
+   ],
+   "assessment": [
+    "AI Capability Map (artifact)",
+    "10 documented failure modes with analysis",
+    "Reflection: \"What surprised me about AI\""
+   ],
+   "capstone": false
+  },
+  {
+   "n": 2,
+   "part": 1,
+   "title": "Meta-Learning - How to Learn Anything",
+   "days": 5,
+   "objectives": [
+    "Apply deliberate practice principles to any skill",
+    "Design personal learning systems",
+    "Use AI to accelerate learning without dependency",
+    "Transfer learning across domains"
+   ],
+   "schedule": [
+    "Day 1-2: Deconstructing Expertise",
+    "Day 3-4: Learning Systems Design",
+    "Day 5: Application and Transfer"
+   ],
+   "sessions": [
+    "Cross-Domain Transfer",
+    "How Experts Think Differently",
+    "Deliberate Practice Principles",
+    "Science of Memory",
+    "AI as Learning Accelerator"
+   ],
+   "exercises": [],
+   "assessment": [
+    "Personal Learning System (documented process)",
+    "Meta-Learning Playbook (artifact)",
+    "Speed of acquisition on novel task (timed test)",
+    "Peer evaluation of teaching"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 3,
+   "part": 1,
+   "title": "Critical Thinking in an AI World",
+   "days": 4,
+   "objectives": [
+    "Evaluate AI outputs for accuracy and bias",
+    "Apply logical reasoning frameworks",
+    "Identify manipulation and misinformation",
+    "Make decisions under uncertainty"
+   ],
+   "schedule": [
+    "Day 1: Logical Foundations",
+    "Day 2: Cognitive Biases",
+    "Day 3: Decision-Making Frameworks",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Argument Structure",
+    "Evidence Evaluation",
+    "How Minds Trick Themselves",
+    "AI and Bias Amplification",
+    "Structured Decision-Making",
+    "Uncertainty and Probability",
+    "Misinformation Defense"
+   ],
+   "exercises": [
+    "Identify fallacies in AI outputs",
+    "Fact-check 10 AI claims",
+    "Identify biases in AI recommendations",
+    "Make decision with AI input"
+   ],
+   "assessment": [
+    "Fallacy identification test",
+    "Decision framework application",
+    "Capstone presentation",
+    "Reflection on personal biases discovered"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 4,
+   "part": 1,
+   "title": "Communication in the AI Era",
+   "days": 4,
+   "objectives": [
+    "Communicate complex ideas clearly",
+    "Write for humans and AI audiences",
+    "Present information persuasively",
+    "Collaborate effectively with AI writing assistants"
+   ],
+   "schedule": [
+    "Day 1: Clear Thinking, Clear Writing",
+    "Day 2: AI as Writing Partner",
+    "Day 3: Presentation Skills",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Structure of Effective Communication",
+    "Writing for Different Audiences",
+    "Collaborative Writing",
+    "Editing and Refinement",
+    "Storytelling for Impact",
+    "Delivery",
+    "Visual Communication"
+   ],
+   "exercises": [
+    "Restructure confusing document",
+    "Same message, three versions",
+    "Write piece with AI, analyze contribution",
+    "Edit AI draft to excellence",
+    "Turn data into story"
+   ],
+   "assessment": [
+    "Written communication portfolio",
+    "Presentation recording",
+    "Peer feedback scores",
+    "Self-assessment of growth"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 5,
+   "part": 1,
+   "title": "Prompt Engineering Fundamentals",
+   "days": 4,
+   "objectives": [
+    "Write effective prompts for various AI systems",
+    "Structure complex requests for optimal output",
+    "Iterate and refine based on results",
+    "Develop prompt libraries for common tasks"
+   ],
+   "schedule": [
+    "Day 1: Principles of Effective Prompting",
+    "Day 2: Advanced Techniques",
+    "Day 3: Domain Applications",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Anatomy of a Good Prompt",
+    "Chain-of-Thought and Reasoning",
+    "System Prompts and Personas",
+    "Multi-Step Workflows",
+    "Prompting for Specific Tasks",
+    "Prompt Optimization",
+    "Troubleshooting"
+   ],
+   "exercises": [
+    "Rewrite 10 bad prompts",
+    "Solve math problems with prompts",
+    "Design customer service persona",
+    "Build multi-step research workflow",
+    "Create prompt library for job function"
+   ],
+   "assessment": [
+    "Prompt library (artifact)",
+    "Workflow design documentation",
+    "Capstone solution quality",
+    "Peer evaluation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 6,
+   "part": 1,
+   "title": "Information Synthesis and Research",
+   "days": 4,
+   "objectives": [
+    "Conduct comprehensive research using AI and traditional methods",
+    "Synthesize information from multiple sources",
+    "Create actionable insights from data",
+    "Maintain intellectual honesty in research"
+   ],
+   "schedule": [
+    "Day 1: Research Methodology",
+    "Day 2: Information Gathering",
+    "Day 3: Synthesis and Analysis",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Research Design",
+    "AI-Augmented Research",
+    "Efficient Extraction",
+    "AI as Research Assistant",
+    "Pattern Recognition",
+    "Insight Generation",
+    "Research Ethics"
+   ],
+   "exercises": [
+    "Design research plan",
+    "Research unfamiliar topic",
+    "Extract key insights from 50 pages",
+    "Use AI to analyze documents",
+    "Synthesize 10 conflicting sources",
+    "Create insight brief"
+   ],
+   "assessment": [
+    "Research process documentation",
+    "Synthesis quality",
+    "Capstone presentation",
+    "Citation and attribution accuracy"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 7,
+   "part": 1,
+   "title": "Problem Structuring and Analysis",
+   "days": 4,
+   "objectives": [
+    "Break down complex problems into components",
+    "Apply structured analytical frameworks",
+    "Use AI for problem analysis",
+    "Develop hypothesis-driven approaches"
+   ],
+   "schedule": [
+    "Day 1: Problem Definition",
+    "Day 2: Analytical Frameworks",
+    "Day 3: AI-Augmented Analysis",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "From Mess to Structure",
+    "Root Cause Analysis",
+    "Classic Frameworks",
+    "Hypothesis-Driven Analysis",
+    "AI for Problem Solving",
+    "Quantitative Analysis",
+    "Decision Making"
+   ],
+   "exercises": [
+    "Define ill-structured problem",
+    "Find root cause of business problem",
+    "Apply framework to case",
+    "Test hypotheses with data",
+    "Collaborative problem-solving",
+    "Analyze dataset with AI"
+   ],
+   "assessment": [
+    "Problem structure quality",
+    "Framework application",
+    "Capstone recommendation",
+    "Analytical rigor"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 8,
+   "part": 1,
+   "title": "Digital Tool Mastery",
+   "days": 3,
+   "objectives": [
+    "Master essential productivity tools",
+    "Integrate AI into workflow tools",
+    "Automate repetitive tasks",
+    "Build personal productivity system"
+   ],
+   "schedule": [
+    "Day 1: Core Tools",
+    "Day 2: Data and Analysis",
+    "Day 3: Personal System"
+   ],
+   "sessions": [
+    "Document Creation",
+    "AI Integration",
+    "Data Management",
+    "No-Code Tools",
+    "Productivity Systems"
+   ],
+   "exercises": [
+    "Create professional document suite",
+    "Automate routine task",
+    "Clean and visualize dataset",
+    "Build simple automation"
+   ],
+   "assessment": [
+    "Document portfolio",
+    "Automation demonstration",
+    "Personal system documentation",
+    "Productivity improvement metrics"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 9,
+   "part": 1,
+   "title": "Ethics and Responsibility in AI",
+   "days": 3,
+   "objectives": [
+    "Understand ethical implications of AI use",
+    "Make ethical decisions in ambiguous situations",
+    "Recognize AI safety concerns",
+    "Apply ethical frameworks"
+   ],
+   "schedule": [
+    "Day 1: Ethical Foundations",
+    "Day 2: AI Safety and Risk",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "AI Ethics Landscape",
+    "Ethical Frameworks",
+    "AI Risks",
+    "Responsible Use",
+    "Professional Responsibility"
+   ],
+   "exercises": [
+    "Ethical decision case study"
+   ],
+   "assessment": [
+    "Ethical framework application",
+    "Case analysis quality",
+    "Capstone presentation",
+    "Reflection on personal values"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 10,
+   "part": 1,
+   "title": "Foundation Integration Project",
+   "days": 5,
+   "objectives": [
+    "Integrate skills from Modules 1-9",
+    "Complete substantial project",
+    "Demonstrate foundational competency",
+    "Receive structured feedback"
+   ],
+   "schedule": [
+    "Day 1-2: Project Scoping",
+    "Day 3-4: Execution",
+    "Day 5: Presentation"
+   ],
+   "sessions": [],
+   "exercises": [],
+   "assessment": [
+    "Project quality",
+    "Process documentation",
+    "Presentation effectiveness",
+    "Self-assessment accuracy"
+   ],
+   "capstone": true
+  },
+  {
+   "n": 11,
+   "part": 2,
+   "title": "Advanced Prompt Engineering",
+   "days": 4,
+   "objectives": [
+    "Design complex multi-step workflows",
+    "Create evaluation frameworks for AI output",
+    "Build reusable prompt templates",
+    "Optimize for different models"
+   ],
+   "schedule": [
+    "Day 1: System Design",
+    "Day 2: Evaluation and Optimization",
+    "Day 3: Template Development",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Multi-Agent Workflows",
+    "Prompt Chaining",
+    "Output Quality Assessment",
+    "Model Selection",
+    "Reusable Components",
+    "Domain Specialization",
+    "Production Considerations"
+   ],
+   "exercises": [
+    "Design multi-agent system",
+    "Build complex chain",
+    "Create evaluation rubric",
+    "Select models for workflow",
+    "Build template library",
+    "Specialize for domain"
+   ],
+   "assessment": [
+    "Prompt system quality",
+    "Documentation completeness",
+    "Cost-effectiveness",
+    "Scalability design"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 12,
+   "part": 2,
+   "title": "AI-Augmented Analysis",
+   "days": 4,
+   "objectives": [
+    "Use AI for complex data analysis",
+    "Validate AI analytical conclusions",
+    "Combine AI and human analytical strengths",
+    "Create reproducible analysis workflows"
+   ],
+   "schedule": [
+    "Day 1: Data Analysis with AI",
+    "Day 2: Qualitative Analysis",
+    "Day 3: Visualization and Communication",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Exploratory Analysis",
+    "Statistical Analysis",
+    "Text Analysis",
+    "Synthesis",
+    "Data Visualization",
+    "Report Generation",
+    "Workflow Automation"
+   ],
+   "exercises": [
+    "Explore dataset with AI",
+    "Validate AI statistics",
+    "Analyze document corpus",
+    "Synthesize diverse data",
+    "Create data story",
+    "Generate analysis report"
+   ],
+   "assessment": [
+    "Analysis quality",
+    "Validation rigor",
+    "Visualization effectiveness",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 13,
+   "part": 2,
+   "title": "Coding with AI",
+   "days": 5,
+   "objectives": [
+    "Use AI for code generation and debugging",
+    "Review and validate AI-generated code",
+    "Understand software development fundamentals",
+    "Build functional applications with AI assistance"
+   ],
+   "schedule": [
+    "Day 1: Foundations",
+    "Day 2: Debugging and Validation",
+    "Day 3: Application Development",
+    "Day 4: APIs and Integration",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "Programming Concepts",
+    "AI Code Generation",
+    "Error Understanding",
+    "Code Review",
+    "Web Basics",
+    "Data Processing",
+    "API Usage",
+    "Automation"
+   ],
+   "exercises": [
+    "Read and explain code",
+    "Generate simple scripts",
+    "Debug broken code",
+    "Review AI code",
+    "Build simple webpage",
+    "Build data pipeline",
+    "Build API client",
+    "Automate workflow"
+   ],
+   "assessment": [
+    "Working application",
+    "Code quality",
+    "Documentation",
+    "Problem-solving process"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 14,
+   "part": 2,
+   "title": "AI for Creative Work",
+   "days": 4,
+   "objectives": [
+    "Use AI for creative ideation",
+    "Maintain creative vision with AI assistance",
+    "Edit and curate AI creative output",
+    "Develop unique creative voice"
+   ],
+   "schedule": [
+    "Day 1: Ideation and Exploration",
+    "Day 2: Visual Creation",
+    "Day 3: Written Creativity",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Brainstorming with AI",
+    "Evaluation and Selection",
+    "Image Generation",
+    "Design Applications",
+    "AI Writing Partnership",
+    "Storytelling",
+    "Multimedia"
+   ],
+   "exercises": [
+    "Generate 100 ideas",
+    "Select and develop ideas",
+    "Create visual series",
+    "Design campaign",
+    "Write with AI",
+    "Create story"
+   ],
+   "assessment": [
+    "Creative portfolio",
+    "Process documentation",
+    "Originality and execution",
+    "Peer critique quality"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 15,
+   "part": 2,
+   "title": "Judgment and Taste",
+   "days": 4,
+   "objectives": [
+    "Develop discernment in AI outputs",
+    "Apply quality criteria consistently",
+    "Make rapid selection decisions",
+    "Articulate aesthetic judgments"
+   ],
+   "schedule": [
+    "Day 1: Developing Discernment",
+    "Day 2: Rapid Selection",
+    "Day 3: Quality Control",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "What is Taste?",
+    "Training Your Eye",
+    "AI as Option Generator",
+    "Decision Confidence",
+    "Error Detection",
+    "Feedback Articulation",
+    "Taste in Action"
+   ],
+   "exercises": [
+    "Rate 20 AI outputs",
+    "Write 500 words on \"what makes this great\"",
+    "Curate 5 from 100 in 10 minutes",
+    "Justify selections",
+    "Spot planted mistakes",
+    "Critique peer work",
+    "Create curated collection"
+   ],
+   "assessment": [
+    "Selection quality over time",
+    "Articulation of criteria",
+    "Speed and confidence",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 16,
+   "part": 2,
+   "title": "AI Tool Ecosystem",
+   "days": 3,
+   "objectives": [
+    "Navigate the AI tool landscape",
+    "Select appropriate tools for tasks",
+    "Integrate multiple AI tools",
+    "Stay current with AI developments"
+   ],
+   "schedule": [
+    "Day 1: Landscape Overview",
+    "Day 2: Integration",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "Major Platforms",
+    "Specialized Tools",
+    "Multi-Tool Workflows",
+    "Evaluation",
+    "Personal Stack"
+   ],
+   "exercises": [
+    "Compare on standard tasks",
+    "Tool mapping for workflow",
+    "Build multi-tool workflow",
+    "Evaluate new tool"
+   ],
+   "assessment": [
+    "Tool knowledge",
+    "Integration quality",
+    "Justification rigor",
+    "Demonstration effectiveness"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 17,
+   "part": 2,
+   "title": "AI Limitations and Failure Modes",
+   "days": 3,
+   "objectives": [
+    "Recognize common AI failure patterns",
+    "Design for failure gracefully",
+    "Implement human oversight",
+    "Build robust AI-augmented processes"
+   ],
+   "schedule": [
+    "Day 1: Understanding Failures",
+    "Day 2: Designing for Robustness",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "Types of AI Failures",
+    "Detection",
+    "Human-in-the-Loop",
+    "Graceful Degradation",
+    "Risk Assessment"
+   ],
+   "exercises": [
+    "Detect failures in outputs",
+    "Design oversight system",
+    "Build resilient workflow"
+   ],
+   "assessment": [
+    "Failure detection accuracy",
+    "System design quality",
+    "Risk assessment thoroughness",
+    "Capstone recommendations"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 18,
+   "part": 2,
+   "title": "Human-AI Collaboration Patterns",
+   "days": 4,
+   "objectives": [
+    "Design effective collaboration workflows",
+    "Allocate tasks between human and AI",
+    "Manage AI as team member",
+    "Optimize collaboration outcomes"
+   ],
+   "schedule": [
+    "Day 1: Collaboration Models",
+    "Day 2: Workflow Design",
+    "Day 3: Team Dynamics",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Patterns of Collaboration",
+    "Task Allocation",
+    "Process Mapping",
+    "Implementation",
+    "AI in Teams",
+    "Conflict Resolution",
+    "Optimization"
+   ],
+   "exercises": [
+    "Analyze collaboration patterns",
+    "Allocate complex project",
+    "Map and optimize workflow",
+    "Design rollout plan",
+    "Team collaboration exercise",
+    "Resolve collaboration conflict"
+   ],
+   "assessment": [
+    "Workflow design quality",
+    "Task allocation effectiveness",
+    "Team exercise performance",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 19,
+   "part": 2,
+   "title": "AI Safety and Security",
+   "days": 3,
+   "objectives": [
+    "Understand AI security risks",
+    "Implement safe AI practices",
+    "Protect against AI-enabled threats",
+    "Maintain privacy in AI use"
+   ],
+   "schedule": [
+    "Day 1: Security Fundamentals",
+    "Day 2: Privacy",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "AI Security Risks",
+    "Defense Strategies",
+    "Data Protection",
+    "AI-Enabled Threats",
+    "Organizational Security"
+   ],
+   "exercises": [
+    "Security audit",
+    "Privacy impact assessment",
+    "Threat identification"
+   ],
+   "assessment": [
+    "Security knowledge",
+    "Privacy assessment quality",
+    "Policy completeness",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 20,
+   "part": 2,
+   "title": "AI Fluency Integration Project",
+   "days": 5,
+   "objectives": [
+    "Integrate skills from Modules 11-19",
+    "Complete substantial AI-enabled project",
+    "Demonstrate AI fluency",
+    "Receive structured feedback"
+   ],
+   "schedule": [
+    "Day 1-2: Project Design",
+    "Day 3-4: Execution",
+    "Day 5: Presentation"
+   ],
+   "sessions": [],
+   "exercises": [],
+   "assessment": [
+    "Project quality",
+    "AI integration effectiveness",
+    "Process documentation",
+    "Presentation quality"
+   ],
+   "capstone": true
+  },
+  {
+   "n": 21,
+   "part": 3,
+   "title": "Complex Systems Thinking",
+   "days": 5,
+   "objectives": [
+    "Understand systems dynamics",
+    "Identify feedback loops and emergence",
+    "Predict unintended consequences",
+    "Design interventions in complex systems"
+   ],
+   "schedule": [
+    "Day 1: Foundations",
+    "Day 2: Dynamics",
+    "Day 3: Intervention",
+    "Day 4: AI and Systems",
+    "Day 5: Application"
+   ],
+   "sessions": [
+    "What Makes Systems Complex",
+    "System Mapping",
+    "System Behaviors",
+    "Simulation",
+    "Leverage Points",
+    "Unintended Consequences",
+    "AI as Systems Tool",
+    "AI in Systems"
+   ],
+   "exercises": [
+    "Identify complexity",
+    "Map familiar system",
+    "Predict system behavior",
+    "Build simple simulation",
+    "Identify leverage points",
+    "Predict consequences",
+    "Use AI for systems analysis",
+    "Analyze AI system effects"
+   ],
+   "assessment": [
+    "System map quality",
+    "Prediction accuracy",
+    "Intervention design",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 22,
+   "part": 3,
+   "title": "Leadership and Human Coordination",
+   "days": 5,
+   "objectives": [
+    "Lead hybrid human-AI teams",
+    "Coordinate complex efforts",
+    "Build trust and motivation",
+    "Navigate organizational dynamics"
+   ],
+   "schedule": [
+    "Day 1: Leadership Fundamentals",
+    "Day 2: Team Coordination",
+    "Day 3: Hybrid Leadership",
+    "Day 4: Influence",
+    "Day 5: Application"
+   ],
+   "sessions": [
+    "Leadership Models",
+    "Motivation",
+    "Team Dynamics",
+    "Conflict",
+    "Leading with AI",
+    "Change Leadership",
+    "Persuasion",
+    "Negotiation"
+   ],
+   "exercises": [
+    "Self-assessment",
+    "Motivation analysis",
+    "Team exercise",
+    "Conflict simulation",
+    "Manage AI team member",
+    "Change simulation",
+    "Influence mapping",
+    "Negotiation simulation"
+   ],
+   "assessment": [
+    "Team leadership effectiveness",
+    "Peer feedback",
+    "Self-assessment accuracy",
+    "Capstone reflection"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 23,
+   "part": 3,
+   "title": "Emotional Intelligence",
+   "days": 4,
+   "objectives": [
+    "Recognize and manage emotions",
+    "Read emotional cues in others",
+    "Navigate emotionally charged situations",
+    "Build authentic relationships"
+   ],
+   "schedule": [
+    "Day 1: Self-Awareness",
+    "Day 2: Social Awareness",
+    "Day 3: Relationship Management",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Emotional Literacy",
+    "Self-Regulation",
+    "Reading Others",
+    "Empathy",
+    "Building Connection",
+    "AI and Emotion",
+    "Emotional Leadership"
+   ],
+   "exercises": [
+    "Emotion journaling",
+    "Regulation practice",
+    "Observation practice",
+    "Empathy interviews",
+    "Difficult conversation",
+    "Compare AI-human support",
+    "Emotional scenario"
+   ],
+   "assessment": [
+    "Self-awareness accuracy",
+    "Observation skills",
+    "Relationship quality",
+    "Capstone demonstration"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 24,
+   "part": 3,
+   "title": "Creativity and Innovation",
+   "days": 4,
+   "objectives": [
+    "Generate novel ideas",
+    "Combine concepts creatively",
+    "Overcome creative blocks",
+    "Lead creative processes"
+   ],
+   "schedule": [
+    "Day 1: Creative Mindset",
+    "Day 2: Techniques",
+    "Day 3: Innovation Process",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Creativity Science",
+    "Overcoming Blocks",
+    "Ideation Methods",
+    "AI in Creativity",
+    "From Idea to Reality",
+    "Leading Creativity",
+    "Creative Project"
+   ],
+   "exercises": [
+    "Ideation warm-up",
+    "Block identification",
+    "Apply techniques",
+    "AI-augmented creation",
+    "Rapid prototyping",
+    "Facilitate session"
+   ],
+   "assessment": [
+    "Idea quantity and quality",
+    "Creative process",
+    "Final product",
+    "Facilitation skills"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 25,
+   "part": 3,
+   "title": "Ethical Decision-Making",
+   "days": 4,
+   "objectives": [
+    "Navigate ethical dilemmas",
+    "Apply ethical frameworks",
+    "Balance stakeholder interests",
+    "Act with integrity under pressure"
+   ],
+   "schedule": [
+    "Day 1: Ethical Foundations",
+    "Day 2: Dilemma Analysis",
+    "Day 3: AI Ethics",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Moral Frameworks",
+    "Professional Ethics",
+    "Stakeholder Analysis",
+    "Trade-offs",
+    "AI-Specific Issues",
+    "Responsible AI Use",
+    "Acting with Integrity"
+   ],
+   "exercises": [
+    "Framework application",
+    "Values clarification",
+    "Stakeholder map",
+    "Dilemma resolution",
+    "AI ethics audit",
+    "Policy development"
+   ],
+   "assessment": [
+    "Framework application",
+    "Stakeholder consideration",
+    "Justification quality",
+    "Capstone debate"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 26,
+   "part": 3,
+   "title": "Embodied Skills and Physical Intelligence",
+   "days": 4,
+   "objectives": [
+    "Understand physical world limitations of AI",
+    "Develop physical skills",
+    "Apply tactile knowledge",
+    "Navigate physical environments"
+   ],
+   "schedule": [
+    "Day 1: Physical Understanding",
+    "Day 2: Hands-On Skills",
+    "Day 3: AI-Physical Integration",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Why AI Struggles",
+    "Building Intuition",
+    "Making Things",
+    "Repair and Debugging",
+    "AI for Physical Planning",
+    "Emergency Response",
+    "Complex Physical Task"
+   ],
+   "exercises": [
+    "Write AI instructions for physical task",
+    "Physical exploration",
+    "Build functional object",
+    "Fix broken device",
+    "AI plans, human executes",
+    "Emergency simulation"
+   ],
+   "assessment": [
+    "Physical output quality",
+    "Problem-solving process",
+    "AI integration reflection",
+    "Capstone completion"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 27,
+   "part": 3,
+   "title": "Resilience and Adaptability",
+   "days": 3,
+   "objectives": [
+    "Manage uncertainty and ambiguity",
+    "Recover from setbacks",
+    "Adapt to rapid change",
+    "Maintain performance under pressure"
+   ],
+   "schedule": [
+    "Day 1: Understanding Resilience",
+    "Day 2: Adaptability",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "Psychology of Resilience",
+    "Building Resilience",
+    "Managing Change",
+    "AI-Era Adaptation",
+    "Pressure Performance"
+   ],
+   "exercises": [
+    "Resilience assessment",
+    "Resilience plan",
+    "Change simulation",
+    "Future-proofing plan",
+    "Pressure simulation"
+   ],
+   "assessment": [
+    "Self-awareness growth",
+    "Resilience strategies",
+    "Adaptability demonstration",
+    "Capstone reflection"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 28,
+   "part": 3,
+   "title": "Cross-Cultural Competence",
+   "days": 3,
+   "objectives": [
+    "Navigate cultural differences",
+    "Communicate across cultures",
+    "Lead diverse teams",
+    "Adapt AI use for cultural contexts"
+   ],
+   "schedule": [
+    "Day 1: Cultural Awareness",
+    "Day 2: Communication",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "Culture Frameworks",
+    "Self and Culture",
+    "Cross-Cultural Communication",
+    "AI and Culture",
+    "Leading Across Cultures"
+   ],
+   "exercises": [
+    "Cultural mapping",
+    "Cultural autobiography",
+    "Cross-cultural dialogue",
+    "AI cultural audit",
+    "Diverse team simulation"
+   ],
+   "assessment": [
+    "Cultural awareness growth",
+    "Communication effectiveness",
+    "Leadership skills",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 29,
+   "part": 3,
+   "title": "Time and Attention Management",
+   "days": 3,
+   "objectives": [
+    "Prioritize effectively",
+    "Manage attention in distracted world",
+    "Optimize energy and focus",
+    "Balance AI-human time allocation"
+   ],
+   "schedule": [
+    "Day 1: Prioritization",
+    "Day 2: Attention",
+    "Day 3: Application"
+   ],
+   "sessions": [
+    "What Matters Most",
+    "AI for Prioritization",
+    "Focus Management",
+    "Energy Management",
+    "System Design"
+   ],
+   "exercises": [
+    "Priority audit",
+    "Delegation decision",
+    "Focus experiment",
+    "Energy mapping",
+    "System implementation"
+   ],
+   "assessment": [
+    "Prioritization quality",
+    "Focus improvement",
+    "System effectiveness",
+    "Capstone demonstration"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 30,
+   "part": 3,
+   "title": "Human Excellence Integration Project",
+   "days": 5,
+   "objectives": [
+    "Integrate skills from Modules 21-29",
+    "Demonstrate human excellence",
+    "Complete challenging project",
+    "Receive comprehensive feedback"
+   ],
+   "schedule": [
+    "Day 1-2: Project Selection",
+    "Day 3-4: Execution",
+    "Day 5: Presentation"
+   ],
+   "sessions": [],
+   "exercises": [],
+   "assessment": [
+    "Project quality",
+    "Skill integration",
+    "Process documentation",
+    "Panel evaluation"
+   ],
+   "capstone": true
+  },
+  {
+   "n": 31,
+   "part": 4,
+   "title": "AI for Business Strategy",
+   "days": 4,
+   "objectives": [
+    "Apply AI to strategic analysis",
+    "Develop AI-enabled strategies",
+    "Evaluate competitive AI positioning",
+    "Plan AI transformation"
+   ],
+   "schedule": [
+    "Day 1: Strategic Analysis",
+    "Day 2: Strategy Development",
+    "Day 3: Transformation",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI-Augmented Analysis",
+    "AI Competitive Dynamics",
+    "AI Strategy Formulation",
+    "Implementation Planning",
+    "Organizational Change",
+    "Governance",
+    "Strategy Integration"
+   ],
+   "exercises": [
+    "Strategic analysis",
+    "Industry AI assessment",
+    "AI strategy design",
+    "Implementation plan",
+    "Change plan",
+    "Governance design"
+   ],
+   "assessment": [
+    "Analysis quality",
+    "Strategy coherence",
+    "Implementation feasibility",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 32,
+   "part": 4,
+   "title": "AI for Finance and Analysis",
+   "days": 4,
+   "objectives": [
+    "Apply AI to financial analysis",
+    "Validate AI financial conclusions",
+    "Build financial models with AI",
+    "Understand AI limitations in finance"
+   ],
+   "schedule": [
+    "Day 1: Financial Analysis",
+    "Day 2: Modeling",
+    "Day 3: Reporting",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI for Financial Data",
+    "Validation",
+    "Financial Modeling",
+    "Forecasting",
+    "Financial Communication",
+    "Risk Assessment",
+    "Comprehensive Analysis"
+   ],
+   "exercises": [
+    "Financial analysis",
+    "Audit AI analysis",
+    "Build financial model",
+    "Create forecast",
+    "Create report",
+    "Risk assessment"
+   ],
+   "assessment": [
+    "Analysis accuracy",
+    "Model quality",
+    "Communication effectiveness",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 33,
+   "part": 4,
+   "title": "AI for Marketing and Sales",
+   "days": 4,
+   "objectives": [
+    "Apply AI to marketing challenges",
+    "Create AI-augmented campaigns",
+    "Personalize at scale",
+    "Measure and optimize"
+   ],
+   "schedule": [
+    "Day 1: Marketing Analysis",
+    "Day 2: Campaign Development",
+    "Day 3: Sales Enablement",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Market Intelligence",
+    "Content Strategy",
+    "Creative Development",
+    "Personalization",
+    "Sales Intelligence",
+    "Automation",
+    "Integrated Campaign"
+   ],
+   "exercises": [
+    "Market analysis",
+    "Content strategy",
+    "Campaign creation",
+    "Personalization strategy",
+    "Sales workflow",
+    "Sales automation"
+   ],
+   "assessment": [
+    "Strategy quality",
+    "Creative effectiveness",
+    "Technical execution",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 34,
+   "part": 4,
+   "title": "AI for Operations and Process",
+   "days": 4,
+   "objectives": [
+    "Apply AI to operational challenges",
+    "Optimize processes with AI",
+    "Manage AI implementation",
+    "Measure operational improvements"
+   ],
+   "schedule": [
+    "Day 1: Process Analysis",
+    "Day 2: Implementation",
+    "Day 3: Measurement",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "Process Mapping",
+    "AI Opportunities",
+    "AI for Operations",
+    "Change Management",
+    "Operational Metrics",
+    "Continuous Improvement",
+    "Operational Project"
+   ],
+   "exercises": [
+    "Process mapping",
+    "Opportunity assessment",
+    "Use case development",
+    "Implementation plan",
+    "Metrics design",
+    "Improvement plan"
+   ],
+   "assessment": [
+    "Process analysis quality",
+    "Implementation feasibility",
+    "Measurement rigor",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 35,
+   "part": 4,
+   "title": "AI for Human Resources",
+   "days": 4,
+   "objectives": [
+    "Apply AI to HR challenges",
+    "Navigate ethical HR AI use",
+    "Develop AI-augmented talent strategies",
+    "Prepare workforce for AI"
+   ],
+   "schedule": [
+    "Day 1: Talent Acquisition",
+    "Day 2: Development",
+    "Day 3: Workforce Planning",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI in Recruiting",
+    "Candidate Experience",
+    "AI for Learning",
+    "Performance Management",
+    "AI and Future of Work",
+    "Change Leadership",
+    "HR Project"
+   ],
+   "exercises": [
+    "Recruiting workflow",
+    "Candidate journey",
+    "Learning program",
+    "Performance system",
+    "Workforce plan",
+    "Change program"
+   ],
+   "assessment": [
+    "Strategy quality",
+    "Ethical consideration",
+    "Implementation planning",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 36,
+   "part": 4,
+   "title": "AI for Legal and Compliance",
+   "days": 4,
+   "objectives": [
+    "Apply AI to legal work",
+    "Understand AI legal limitations",
+    "Ensure AI compliance",
+    "Manage AI-related legal risks"
+   ],
+   "schedule": [
+    "Day 1: Legal Research",
+    "Day 2: Compliance",
+    "Day 3: Risk Management",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI for Research",
+    "Contract Analysis",
+    "AI Compliance Requirements",
+    "Policy Development",
+    "AI Legal Risks",
+    "Documentation",
+    "Legal Project"
+   ],
+   "exercises": [
+    "Legal research",
+    "Contract analysis",
+    "Compliance assessment",
+    "Policy creation",
+    "Risk assessment",
+    "Documentation system"
+   ],
+   "assessment": [
+    "Analysis quality",
+    "Compliance understanding",
+    "Risk identification",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 37,
+   "part": 4,
+   "title": "AI for Product and Engineering",
+   "days": 4,
+   "objectives": [
+    "Apply AI to product development",
+    "Build AI-powered products",
+    "Manage AI product lifecycle",
+    "Balance AI and human product decisions"
+   ],
+   "schedule": [
+    "Day 1: Product Strategy",
+    "Day 2: Development",
+    "Day 3: Launch and Scale",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI Product Opportunities",
+    "Product Design",
+    "AI Integration",
+    "Quality Assurance",
+    "Go-to-Market",
+    "Scaling",
+    "Product Project"
+   ],
+   "exercises": [
+    "Opportunity analysis",
+    "Product design",
+    "Technical design",
+    "QA plan",
+    "Launch plan",
+    "Scale plan"
+   ],
+   "assessment": [
+    "Product vision",
+    "Technical feasibility",
+    "Business viability",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 38,
+   "part": 4,
+   "title": "AI for Healthcare",
+   "days": 4,
+   "objectives": [
+    "Apply AI to healthcare challenges",
+    "Navigate healthcare AI ethics",
+    "Understand regulatory requirements",
+    "Balance AI and clinical judgment"
+   ],
+   "schedule": [
+    "Day 1: Clinical Applications",
+    "Day 2: Operations",
+    "Day 3: Regulation and Ethics",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI in Clinical Care",
+    "Patient Experience",
+    "Healthcare Operations",
+    "Administration",
+    "Regulatory Landscape",
+    "Clinical Ethics",
+    "Healthcare Project"
+   ],
+   "exercises": [
+    "Clinical use case",
+    "Patient journey",
+    "Operational improvement",
+    "Administrative AI",
+    "Compliance plan",
+    "Ethics analysis"
+   ],
+   "assessment": [
+    "Clinical understanding",
+    "Regulatory awareness",
+    "Ethics consideration",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 39,
+   "part": 4,
+   "title": "AI for Education",
+   "days": 4,
+   "objectives": [
+    "Apply AI to educational challenges",
+    "Design AI-augmented learning",
+    "Navigate educational AI ethics",
+    "Prepare learners for AI world"
+   ],
+   "schedule": [
+    "Day 1: Learning Design",
+    "Day 2: Teaching with AI",
+    "Day 3: Administration",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI for Learning",
+    "Assessment",
+    "Teacher Augmentation",
+    "Student Support",
+    "Educational Operations",
+    "Ethics",
+    "Education Project"
+   ],
+   "exercises": [
+    "Learning design",
+    "Assessment design",
+    "Teaching workflow",
+    "Support system",
+    "Operational AI",
+    "Policy development"
+   ],
+   "assessment": [
+    "Learning design quality",
+    "Ethical consideration",
+    "Practical feasibility",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 40,
+   "part": 4,
+   "title": "Domain Integration Project",
+   "days": 5,
+   "objectives": [
+    "Apply domain expertise with AI fluency",
+    "Complete substantial domain project",
+    "Demonstrate integration",
+    "Receive expert feedback"
+   ],
+   "schedule": [
+    "Day 1-2: Project Selection",
+    "Day 3-4: Execution",
+    "Day 5: Presentation"
+   ],
+   "sessions": [],
+   "exercises": [],
+   "assessment": [
+    "Technical quality",
+    "Domain appropriateness",
+    "Documentation",
+    "Expert evaluation"
+   ],
+   "capstone": true
+  },
+  {
+   "n": 41,
+   "part": 5,
+   "title": "AI Agent Design and Orchestration",
+   "days": 5,
+   "objectives": [
+    "Design multi-agent systems",
+    "Implement agent workflows",
+    "Monitor and debug agents",
+    "Scale agent operations"
+   ],
+   "schedule": [
+    "Day 1: Agent Architecture",
+    "Day 2: Implementation",
+    "Day 3: Operations",
+    "Day 4: Advanced Topics",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "Agent Design Principles",
+    "Orchestration Patterns",
+    "Building Agents",
+    "Testing",
+    "Deployment",
+    "Monitoring",
+    "Complex Workflows",
+    "Security"
+   ],
+   "exercises": [
+    "Design agent system",
+    "Implement pattern",
+    "Build agent",
+    "Test agent",
+    "Deployment plan",
+    "Monitoring setup",
+    "Complex workflow",
+    "Security audit"
+   ],
+   "assessment": [
+    "System design quality",
+    "Implementation effectiveness",
+    "Documentation",
+    "Capstone demonstration"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 42,
+   "part": 5,
+   "title": "Fine-Tuning and Model Customization",
+   "days": 5,
+   "objectives": [
+    "Understand when to fine-tune",
+    "Prepare training data",
+    "Execute fine-tuning workflows",
+    "Evaluate custom models"
+   ],
+   "schedule": [
+    "Day 1: Foundations",
+    "Day 2: Fine-Tuning Process",
+    "Day 3: Evaluation",
+    "Day 4: Deployment",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "When to Fine-Tune",
+    "Data Preparation",
+    "Training Setup",
+    "Execution",
+    "Model Assessment",
+    "Iteration",
+    "Production Deployment",
+    "Monitoring"
+   ],
+   "exercises": [
+    "Needs analysis",
+    "Prepare dataset",
+    "Configure training",
+    "Fine-tune model",
+    "Evaluate model",
+    "Iterate model",
+    "Deploy model",
+    "Monitoring setup"
+   ],
+   "assessment": [
+    "Data quality",
+    "Model performance",
+    "Process documentation",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 43,
+   "part": 5,
+   "title": "AI Product Management",
+   "days": 4,
+   "objectives": [
+    "Define AI product requirements",
+    "Manage AI product development",
+    "Navigate AI product challenges",
+    "Measure AI product success"
+   ],
+   "schedule": [
+    "Day 1: Strategy",
+    "Day 2: Development",
+    "Day 3: Launch",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI Product Strategy",
+    "Requirements",
+    "AI Development Process",
+    "Stakeholder Management",
+    "AI Product Launch",
+    "Success Metrics",
+    "Product Project"
+   ],
+   "exercises": [
+    "Strategy development",
+    "Requirements document",
+    "Process design",
+    "Stakeholder plan",
+    "Launch plan",
+    "Metrics framework"
+   ],
+   "assessment": [
+    "Strategy quality",
+    "Requirements completeness",
+    "Launch planning",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 44,
+   "part": 5,
+   "title": "AI Governance and Policy",
+   "days": 4,
+   "objectives": [
+    "Design AI governance frameworks",
+    "Develop organizational AI policies",
+    "Navigate regulatory requirements",
+    "Lead responsible AI adoption"
+   ],
+   "schedule": [
+    "Day 1: Governance Frameworks",
+    "Day 2: Policy Development",
+    "Day 3: Regulatory Landscape",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI Governance Principles",
+    "Organizational Structure",
+    "AI Policies",
+    "Implementation",
+    "AI Regulations",
+    "Risk Management",
+    "Governance Project"
+   ],
+   "exercises": [
+    "Framework design",
+    "Structure design",
+    "Policy drafting",
+    "Implementation plan",
+    "Regulatory analysis",
+    "Risk framework"
+   ],
+   "assessment": [
+    "Framework comprehensiveness",
+    "Policy quality",
+    "Risk awareness",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 45,
+   "part": 5,
+   "title": "AI Training and Change Management",
+   "days": 4,
+   "objectives": [
+    "Train others in AI skills",
+    "Lead AI adoption initiatives",
+    "Overcome resistance",
+    "Build AI-capable organizations"
+   ],
+   "schedule": [
+    "Day 1: Training Design",
+    "Day 2: Change Management",
+    "Day 3: Implementation",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI Training Needs",
+    "Delivery Methods",
+    "AI Change Dynamics",
+    "Change Leadership",
+    "Rollout Execution",
+    "Sustainability",
+    "Change Project"
+   ],
+   "exercises": [
+    "Training design",
+    "Material development",
+    "Change assessment",
+    "Change plan",
+    "Rollout plan",
+    "Sustainability plan"
+   ],
+   "assessment": [
+    "Training design quality",
+    "Change strategy",
+    "Implementation planning",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 46,
+   "part": 5,
+   "title": "AI Entrepreneurship",
+   "days": 5,
+   "objectives": [
+    "Identify AI business opportunities",
+    "Build AI-powered businesses",
+    "Navigate AI startup challenges",
+    "Scale AI ventures"
+   ],
+   "schedule": [
+    "Day 1: Opportunity",
+    "Day 2: Business Model",
+    "Day 3: Building",
+    "Day 4: Funding",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "AI Market Opportunities",
+    "Validation",
+    "AI Business Models",
+    "Competitive Strategy",
+    "MVP Development",
+    "Team Building",
+    "AI Venture Funding",
+    "Scaling"
+   ],
+   "exercises": [
+    "Opportunity scan",
+    "Validation plan",
+    "Business model",
+    "Strategy development",
+    "MVP plan",
+    "Team plan",
+    "Pitch preparation",
+    "Scale plan"
+   ],
+   "assessment": [
+    "Opportunity quality",
+    "Business model viability",
+    "Pitch effectiveness",
+    "Panel evaluation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 47,
+   "part": 5,
+   "title": "AI Research and Experimentation",
+   "days": 5,
+   "objectives": [
+    "Design AI experiments",
+    "Conduct rigorous testing",
+    "Analyze results",
+    "Contribute to AI knowledge"
+   ],
+   "schedule": [
+    "Day 1: Research Methods",
+    "Day 2: Experimentation",
+    "Day 3: Analysis",
+    "Day 4: Advanced Topics",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "AI Research Approaches",
+    "Literature Review",
+    "Experiment Setup",
+    "Execution",
+    "Data Analysis",
+    "Reporting",
+    "Benchmarking",
+    "Contribution"
+   ],
+   "exercises": [
+    "Research design",
+    "Literature review",
+    "Experiment setup",
+    "Run experiment",
+    "Analyze results",
+    "Write report",
+    "Benchmark design",
+    "Contribution plan"
+   ],
+   "assessment": [
+    "Research rigor",
+    "Analysis quality",
+    "Communication",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 48,
+   "part": 5,
+   "title": "AI Safety and Alignment",
+   "days": 4,
+   "objectives": [
+    "Understand AI safety challenges",
+    "Implement safety measures",
+    "Contribute to alignment",
+    "Lead safe AI development"
+   ],
+   "schedule": [
+    "Day 1: Safety Foundations",
+    "Day 2: Implementation",
+    "Day 3: Governance",
+    "Day 4: Application"
+   ],
+   "sessions": [
+    "AI Safety Landscape",
+    "Technical Safety",
+    "Safety in Practice",
+    "Monitoring",
+    "Safety Governance",
+    "Future Challenges",
+    "Safety Project"
+   ],
+   "exercises": [
+    "Risk mapping",
+    "Safety assessment",
+    "Safety implementation",
+    "Monitoring design",
+    "Governance framework",
+    "Future planning"
+   ],
+   "assessment": [
+    "Safety understanding",
+    "Implementation quality",
+    "Governance design",
+    "Capstone presentation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 49,
+   "part": 5,
+   "title": "AI Leadership and Strategy",
+   "days": 5,
+   "objectives": [
+    "Lead AI organizations",
+    "Develop AI strategy",
+    "Navigate AI futures",
+    "Build AI-native culture"
+   ],
+   "schedule": [
+    "Day 1: Strategic Vision",
+    "Day 2: Leadership",
+    "Day 3: Execution",
+    "Day 4: Ecosystem",
+    "Day 5: Capstone"
+   ],
+   "sessions": [
+    "AI Future Scenarios",
+    "Strategic Positioning",
+    "AI Leadership Challenges",
+    "Culture Building",
+    "Strategy Execution",
+    "Performance Management",
+    "AI Ecosystem",
+    "Influence"
+   ],
+   "exercises": [
+    "Scenario planning",
+    "Strategy development",
+    "Leadership assessment",
+    "Culture plan",
+    "Execution plan",
+    "Performance system",
+    "Ecosystem strategy",
+    "Influence plan"
+   ],
+   "assessment": [
+    "Strategic vision",
+    "Leadership demonstration",
+    "Execution planning",
+    "Panel evaluation"
+   ],
+   "capstone": false
+  },
+  {
+   "n": 50,
+   "part": 5,
+   "title": "Final Capstone Project",
+   "days": 10,
+   "objectives": [
+    "Integrate all program learning",
+    "Complete substantial real-world project",
+    "Demonstrate comprehensive competency",
+    "Contribute to organization/community"
+   ],
+   "schedule": [
+    "Day 1-2: Project Selection",
+    "Day 3-6: Execution",
+    "Day 7-8: Refinement",
+    "Day 9: Presentation",
+    "Day 10: Reflection"
+   ],
+   "sessions": [],
+   "exercises": [],
+   "assessment": [
+    "Project quality and impact",
+    "Skill integration",
+    "Process documentation",
+    "Presentation effectiveness",
+    "Self-reflection depth"
+   ],
+   "capstone": true
+  }
+ ]
+}

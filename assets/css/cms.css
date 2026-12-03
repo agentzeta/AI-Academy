@@ -1,0 +1,28 @@
+/* CMS-specific styles (admin/) */
+.signin { min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; background: var(--paper-2); }
+.signin[hidden] { display: none; }
+.signin-card { width: min(420px, 100%); background: #fff; border: 1px solid var(--mist); border-radius: var(--r-lg); padding: 2rem; display: grid; gap: 1rem; }
+.signin-card h1 { font-size: var(--t-2xl); }
+.signin-card .muted { font-size: var(--t-xs); }
+body:has(#cms:not([hidden])) { overflow: hidden; }
+.shell[hidden] { display: none; }
+.cms-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.cms-edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.25rem; align-items: start; }
+@media (max-width: 1100px) { .cms-edit { grid-template-columns: 1fr; } }
+.cms-edit .form { grid-template-columns: 1fr 1fr; }
+.cms-edit .full { grid-column: 1 / -1; }
+.md-split { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.md-split textarea { min-height: 260px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88rem; }
+.md-preview { border: 1.5px dashed var(--mist); border-radius: var(--r-sm); padding: .8rem 1rem; overflow: auto; max-height: 420px; font-size: .95rem; }
+.md-preview h2, .md-preview h3, .md-preview h4 { font-family: var(--font-ui); margin: .4rem 0 .6rem; color: var(--ink); }
+.md-preview p + p, .md-preview ul { margin-top: .6rem; }
+@media (max-width: 760px) { .md-split, .cms-edit .form { grid-template-columns: 1fr; } }
+.seo { border: 1px solid var(--mist); border-radius: var(--r-md); padding: 1rem; display: grid; gap: .8rem; }
+.seo legend { font-weight: 600; padding: 0 .4rem; }
+.serp { display: grid; gap: .15rem; padding: .8rem 1rem; background: var(--paper); border-radius: 8px; font-family: Arial, sans-serif; }
+.serp .u { font-size: .8rem; color: #4d5156; } .serp .t { color: #1a0dab; font-size: 1.15rem; } .serp .d { color: #4d5156; font-size: .88rem; line-height: 1.45; }
+.wf { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.empty-state { text-align: left; }
+.empty-state h2 { margin-bottom: .5rem; }
+.callout { border-left: 4px solid var(--marigold); background: #FBF3E4; padding: .9rem 1rem; border-radius: 0 8px 8px 0; font-family: var(--font-read); }
+.cms-edit .form { align-items: start; } .cms-edit .field { align-content: start; }

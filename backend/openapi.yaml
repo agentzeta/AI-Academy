@@ -1,0 +1,115 @@
+openapi: 3.1.0
+info:
+  title: AI Academy by AK API
+  version: 1.0.0
+  description: |
+    JSON API for the AI Academy website, learner app, facilitator and partner portals, and CMS.
+    All responses use the envelope `{ success, data, meta? }` or `{ success: false, error: { code, message, details? } }`.
+    Authentication: `Authorization: Bearer <access token>` (15-minute JWT). Refresh with the httpOnly `aia_rt` cookie at `POST /auth/refresh`.
+servers:
+  - url: https://api.aiacademy.in/api/v1
+  - url: http://localhost:8080/api/v1
+security: [{ bearer: [] }]
+tags:
+  - { name: Auth }
+  - { name: Public }
+  - { name: Learning }
+  - { name: Assessment }
+  - { name: AI }
+  - { name: Careers }
+  - { name: CMS }
+  - { name: Privacy }
+  - { name: Payments }
+  - { name: Admin }
+paths:
+  /auth/register: { post: { tags: [Auth], security: [], summary: Create a learner account, requestBody: { $ref: "#/components/requestBodies/Register" }, responses: { "201": { $ref: "#/components/responses/Session" }, "400": { $ref: "#/components/responses/Error" }, "409": { $ref: "#/components/responses/Error" } } } }
+  /auth/login: { post: { tags: [Auth], security: [], summary: Sign in (TOTP required for staff), requestBody: { $ref: "#/components/requestBodies/Login" }, responses: { "200": { $ref: "#/components/responses/Session" }, "401": { $ref: "#/components/responses/Error" }, "423": { $ref: "#/components/responses/Error" } } } }
+  /auth/refresh: { post: { tags: [Auth], security: [], summary: Rotate refresh token (reuse revokes the session family), responses: { "200": { $ref: "#/components/responses/Session" }, "401": { $ref: "#/components/responses/Error" } } } }
+  /auth/logout: { post: { tags: [Auth], summary: Revoke the session family, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /auth/me: { get: { tags: [Auth], summary: Current user and profile, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+
+  /leads: { post: { tags: [Public], security: [], summary: Website application or partner enquiry (5/hour/IP), requestBody: { $ref: "#/components/requestBodies/Lead" }, responses: { "201": { $ref: "#/components/responses/Ok" }, "400": { $ref: "#/components/responses/Error" }, "429": { $ref: "#/components/responses/Error" } } } }
+  /programs: { get: { tags: [Public], security: [], summary: Active programs and fees, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /curriculum: { get: { tags: [Public], security: [], summary: Parts and modules, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /modules/{n}: { get: { tags: [Public], security: [], summary: Module with lessons and assignments, parameters: [{ name: n, in: path, required: true, schema: { type: integer, minimum: 1, maximum: 50 } }], responses: { "200": { $ref: "#/components/responses/Ok" }, "404": { $ref: "#/components/responses/Error" } } } }
+  /credentials/{hash}: { get: { tags: [Public], security: [], summary: Verify a portfolio credential, parameters: [{ name: hash, in: path, required: true, schema: { type: string, pattern: "^[a-f0-9]{64}$" } }], responses: { "200": { $ref: "#/components/responses/Ok" }, "404": { $ref: "#/components/responses/Error" } } } }
+
+  /lessons/{id}/complete: { post: { tags: [Learning], summary: Mark a lesson complete and update module progress, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" }, "403": { $ref: "#/components/responses/Error" } } } }
+  /me/progress: { get: { tags: [Learning], summary: Progress across the enrolled program, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+
+  /assignments/{id}/submit: { post: { tags: [Assessment], summary: Submit work (queues an AI draft review), parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+  /submissions: { get: { tags: [Assessment], summary: My submissions and feedback, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /submissions/{id}/rereview: { post: { tags: [Assessment], summary: Request a re-review, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /review/queue: { get: { tags: [Assessment], summary: "Facilitator: submissions awaiting review", responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /review/{id}: { post: { tags: [Assessment], summary: "Facilitator: approve (issues credential) or request changes", parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" }, "403": { $ref: "#/components/responses/Error" } } } }
+
+  /ai/chat:
+    post:
+      tags: [AI]
+      summary: Tutor message. Send `Accept text/event-stream` for SSE (`delta`, `done`, `error` events).
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [message], properties: { message: { type: string, maxLength: 8000 }, mode: { enum: [SOCRATIC, EXPLAIN, DEBUG, REVIEW, STUDY_PLAN] }, language: { enum: [en, hi, ta, te] }, conversationId: { type: string, format: uuid }, context: { type: object, properties: { moduleId: { type: integer } } } } } } } }
+      responses: { "200": { $ref: "#/components/responses/Ok" }, "429": { $ref: "#/components/responses/Error" }, "503": { $ref: "#/components/responses/Error" } }
+  /ai/compare: { post: { tags: [AI], summary: Run one prompt on up to three models, requestBody: { required: true, content: { application/json: { schema: { type: object, required: [prompt, models], properties: { prompt: { type: string }, models: { type: array, items: { enum: [claude, gpt, gemini] }, maxItems: 3 } } } } } }, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /ai/rate: { post: { tags: [AI], summary: Record which output was best, responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+  /ai/usage: { get: { tags: [AI], summary: Today's quota usage, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /ai/templates: { get: { tags: [AI], summary: Prompt templates, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+
+  /careers/jobs: { get: { tags: [Careers], summary: Jobs scored for the learner, with factor breakdown, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /careers/jobs/{id}/apply: { post: { tags: [Careers], summary: Request an introduction, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+  /careers/applications: { get: { tags: [Careers], summary: My applications, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /careers/partner/jobs: { post: { tags: [Careers], summary: "Partner: create a job (draft)", responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+  /careers/partner/talent: { get: { tags: [Careers], summary: "Partner: anonymised talent search", parameters: [{ name: skills, in: query, schema: { type: string } }, { name: city, in: query, schema: { type: string } }], responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+
+  /cms/public/{type}: { get: { tags: [CMS], security: [], summary: Published entries (cacheable, ETag), parameters: [{ $ref: "#/components/parameters/Type" }, { $ref: "#/components/parameters/Locale" }], responses: { "200": { $ref: "#/components/responses/Ok" }, "304": { description: Not modified } } } }
+  /cms/public/{type}/{slug}: { get: { tags: [CMS], security: [], summary: One published entry, parameters: [{ $ref: "#/components/parameters/Type" }, { name: slug, in: path, required: true, schema: { type: string } }, { $ref: "#/components/parameters/Locale" }], responses: { "200": { $ref: "#/components/responses/Ok" }, "404": { $ref: "#/components/responses/Error" } } } }
+  /cms/entries:
+    get: { tags: [CMS], summary: List entries (author+), parameters: [{ name: type, in: query, required: true, schema: { $ref: "#/components/schemas/ContentType" } }, { name: status, in: query, schema: { type: string } }, { $ref: "#/components/parameters/Locale" }, { name: q, in: query, schema: { type: string } }], responses: { "200": { $ref: "#/components/responses/Ok" } } }
+    post: { tags: [CMS], summary: Create a draft (author+), responses: { "201": { $ref: "#/components/responses/Ok" }, "400": { $ref: "#/components/responses/Error" } } }
+  /cms/entries/{id}:
+    get: { tags: [CMS], summary: Entry with working revision, notes, revisions and allowed actions, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" } } }
+    patch: { tags: [CMS], summary: Save a new revision (optimistic concurrency via `version`), parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" }, "403": { $ref: "#/components/responses/Error" }, "409": { $ref: "#/components/responses/Error" } } }
+  /cms/entries/{id}/transitions/{action}:
+    post:
+      tags: [CMS]
+      summary: Workflow transition
+      parameters: [{ $ref: "#/components/parameters/Id" }, { name: action, in: path, required: true, schema: { enum: [submit, request_changes, approve, publish, schedule, unschedule, unpublish, archive, restore] } }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { note: { type: string }, publishAt: { type: string, format: date-time } } } } } }
+      responses: { "200": { $ref: "#/components/responses/Ok" }, "400": { $ref: "#/components/responses/Error" }, "403": { $ref: "#/components/responses/Error" }, "422": { $ref: "#/components/responses/Error" } }
+  /cms/entries/{id}/revisions/{revId}/restore: { post: { tags: [CMS], summary: Restore a revision as a new working revision, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /cms/audit: { get: { tags: [CMS], summary: CMS audit log (editor+), responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /cms/media/upload-url: { post: { tags: [CMS], summary: Signed S3 upload URL (alt text required), responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+
+  /privacy/consents: { get: { tags: [Privacy], summary: Current consents, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /privacy/consents/{purpose}: { put: { tags: [Privacy], summary: Grant or withdraw a consent, parameters: [{ name: purpose, in: path, required: true, schema: { enum: [research_share, paid_annotation, indic_processing, marketing_email] } }], responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /privacy/requests: { post: { tags: [Privacy], summary: "Data principal request: access, correction, erasure, nomination, grievance", responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+
+  /payments/orders: { post: { tags: [Payments], summary: Create a Razorpay order for a pending enrollment, responses: { "201": { $ref: "#/components/responses/Ok" } } } }
+  /webhooks/razorpay: { post: { tags: [Payments], security: [], summary: Razorpay webhook (HMAC-verified, idempotent), responses: { "200": { $ref: "#/components/responses/Ok" }, "400": { $ref: "#/components/responses/Error" } } } }
+
+  /admin/metrics: { get: { tags: [Admin], summary: Operating metrics, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /admin/users: { get: { tags: [Admin], summary: Users, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /admin/users/{id}: { patch: { tags: [Admin], summary: Change role, CMS role or status, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+  /admin/leads: { get: { tags: [Admin], summary: Website leads, responses: { "200": { $ref: "#/components/responses/Ok" } } } }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Type: { name: type, in: path, required: true, schema: { $ref: "#/components/schemas/ContentType" } }
+    Locale: { name: locale, in: query, schema: { enum: [en, hi, ta, te], default: en } }
+  schemas:
+    ContentType: { enum: [page, post, program, module, lesson, faq, testimonial] }
+    Error:
+      type: object
+      properties:
+        success: { const: false }
+        error: { type: object, required: [code, message], properties: { code: { type: string }, message: { type: string }, details: { type: object, additionalProperties: { type: array, items: { type: string } } } } }
+  requestBodies:
+    Register: { required: true, content: { application/json: { schema: { type: object, required: [email, password, firstName], properties: { email: { type: string, format: email }, password: { type: string, minLength: 12 }, firstName: { type: string }, lastName: { type: string } } } } } }
+    Login: { required: true, content: { application/json: { schema: { type: object, required: [email, password], properties: { email: { type: string, format: email }, password: { type: string }, totp: { type: string, pattern: "^\\d{6}$" } } } } } }
+    Lead: { required: true, content: { application/json: { schema: { type: object, required: [name, email, program, background, consent], properties: { name: { type: string }, email: { type: string, format: email }, phone: { type: string }, company: { type: string }, program: { enum: [foundation, full, executive, partner] }, background: { type: string, minLength: 20 }, consent: { const: "yes" }, utm: { type: object } } } } } }
+  responses:
+    Ok: { description: Success, content: { application/json: { schema: { type: object, properties: { success: { const: true }, data: {}, meta: { type: object } } } } } }
+    Session: { description: Signed in. Sets the `aia_rt` refresh cookie., content: { application/json: { schema: { type: object, properties: { success: { const: true }, data: { type: object, properties: { accessToken: { type: string }, user: { type: object } } } } } } } }
+    Error: { description: Error, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

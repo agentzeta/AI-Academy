@@ -1,0 +1,35 @@
+# Local development stack: Postgres (pgvector), Redis, Mailpit, API and worker.
+# Usage: cp .env.example .env && docker compose up --build
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_USER: aiacademy, POSTGRES_PASSWORD: aiacademy, POSTGRES_DB: aiacademy }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U aiacademy"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+  mail:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://aiacademy:aiacademy@db:5432/aiacademy?schema=public
+      REDIS_URL: redis://redis:6379
+      SMTP_URL: smtp://mail:1025
+    ports: ["8080:8080"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  worker:
+    build: .
+    command: ["node", "dist/workers/index.js"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://aiacademy:aiacademy@db:5432/aiacademy?schema=public
+      REDIS_URL: redis://redis:6379
+    depends_on: [api]
+volumes:
+  pgdata:
