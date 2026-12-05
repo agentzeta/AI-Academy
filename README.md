@@ -1,4 +1,7 @@
-# AI Academy by AK
+# AI Academy by AK (v1)
+
+> **This is v1, kept as the original snapshot.** Active development, the pastel redesign, pricing, the builders page and all bug fixes from the December 2026 code review are in **[agentzeta/Ai-Academy-V2](https://github.com/agentzeta/Ai-Academy-V2)**. Don't deploy this backend: see `docs/CODE-REVIEW.md` in v2 for issues fixed there.
+
 
 The website, learner app, CMS and backend for **AI Academy by AK**, a 16-week, cohort-based program that teaches people to do excellent work alongside AI.
 
